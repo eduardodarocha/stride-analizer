@@ -81,8 +81,8 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
 
 ```bash
 # Clone o projeto
- git clone https://github.com/digitalinnovationone/stride-demo.git
- cd stride-demo
+ git clone https://github.com/eduardodarocha/stride-analizer.git
+ cd stride-analizer
 ```
 
 ### 3. Configurando o backend (FastAPI)
@@ -103,10 +103,10 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
    ```
 4. Crie um arquivo `.env` com as seguintes variáveis (preencha com seus dados do Azure OpenAI):
    ```env
-   AZURE_OPENAI_API_KEY=xxxxxx
-   AZURE_OPENAI_ENDPOINT=https://<seu-endpoint>.openai.azure.com/
-   AZURE_OPENAI_API_VERSION=2023-05-15
-   AZURE_OPENAI_DEPLOYMENT_NAME=<nome-do-deployment>
+   AZURE_OPENAI_API_KEY = <your_api_key_here>
+   AZURE_OPENAI_ENDPOINT = <your_endpoint_here>
+   AZURE_OPENAI_API_VERSION = <your_api_version_here>
+   AZURE_OPENAI_DEPLOYMENT_NAME = <your_deployment_name_here>
    ```
 5. Execute o backend:
    ```bash
@@ -145,7 +145,7 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
 ## Estrutura do projeto
 
 ```
-stride-demo/
+stride-analizer/
 │
 ├── module-1/
 │   ├── 01-introducao-backend/
