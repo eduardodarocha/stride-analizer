@@ -31,14 +31,15 @@ app.add_middleware(
 # Configuração do cliente OpenAI
 client = AzureOpenAI(
     api_key=AZURE_OPENAI_API_KEY,
-    azure_endpoint= AZURE_OPENAI_ENDPOINT,
+    azure_endpoint=AZURE_OPENAI_ENDPOINT,
     api_version=AZURE_OPENAI_API_VERSION,
     azure_deployment=AZURE_OPENAI_DEPLOYMENT_NAME)
 
-def criar_prompt_modelo_ameacas(tipo_aplicacao, 
-                                autenticacao, 
-                                acesso_internet, 
-                                dados_sensiveis, 
+
+def criar_prompt_modelo_ameacas(tipo_aplicacao,
+                                autenticacao,
+                                acesso_internet,
+                                dados_sensiveis,
                                 descricao_aplicacao):
     prompt = f"""Aja como um especialista em cibersegurança com mais de 20 anos de experiência 
     utilizando a metodologia de modelagem de ameaças STRIDE para produzir modelos de ameaças 
@@ -113,6 +114,7 @@ def criar_prompt_modelo_ameacas(tipo_aplicacao,
 
     return prompt
 
+
 @app.post("/analisar_ameacas")
 async def analisar_ameacas(
     imagem: UploadFile = File(...),
@@ -123,14 +125,14 @@ async def analisar_ameacas(
     descricao_aplicacao: str = Form(...)
 ):
     try:
-        
+
         print(imagem)
         # Criar o prompt para o modelo de ameaças
-        prompt = criar_prompt_modelo_ameacas(tipo_aplicacao, 
-                                              autenticacao, 
-                                              acesso_internet, 
-                                              dados_sensiveis, 
-                                              descricao_aplicacao)
+        prompt = criar_prompt_modelo_ameacas(tipo_aplicacao,
+                                             autenticacao,
+                                             acesso_internet,
+                                             dados_sensiveis,
+                                             descricao_aplicacao)
         # Salvar a imagem temporariamente
         content = await imagem.read()
         with tempfile.NamedTemporaryFile(delete=False, suffix=Path(imagem.filename).suffix) as temp_file:
@@ -139,36 +141,32 @@ async def analisar_ameacas(
 
         # Convert imagem para base64
         with open(temp_file_path, "rb") as image_file:
-            encoded_string = base64.b64encode(image_file.read()).decode('ascii')
-
+            encoded_string = base64.b64encode(
+                image_file.read()).decode('ascii')
 
         # Adicionar a imagem codificada ao prompt
         chat_prompt = [
             {"role": "system", "content": "Você é uma IA especialista em cibersegurança, que analisa desenhos de arquitetura."},
-            {"role": "user"
-             , "content": [
-                {"type": "text"
-                 , "text": prompt
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt
                  },
-                {
-                    "type": "image_url"
-                 ,  "image_url": {"url": f"data:image/png;base64,{encoded_string}"}
+                {"type": "image_url",  "image_url": {"url": f"data:image/png;base64,{encoded_string}"}
                  },
-                {"type": "text", 
+                {"type": "text",
                  "text": "Por favor, analise a imagem e o texto acima e forneça um modelo de ameaças detalhado."
                  }]
-        }]
+             }]
         # Chamar o modelo OpenAI
         response = client.chat.completions.create(
-            messages = chat_prompt,
+            messages=chat_prompt,
             temperature=0.7,
             max_tokens=1500,
             top_p=0.95,
             frequency_penalty=0,
             presence_penalty=0,
             stop=None,
-            stream= False,
-            model= AZURE_OPENAI_DEPLOYMENT_NAME
+            stream=False,
+            model=AZURE_OPENAI_DEPLOYMENT_NAME
         )
         os.remove(temp_file_path)  # Remover o arquivo temporário após o uso
 
