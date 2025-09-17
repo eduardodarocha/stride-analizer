@@ -1,52 +1,10 @@
 <!--START_SECTION:header-->
 <div align="center">
   <p align="center">
-    <img 
-      alt="DIO Education" 
-      src="./.github/assets/logo.webp" 
-      width="100px" 
-    />
-    <h1>Formação: Agents de IA</h1>
+    <h1> Agents de IA</h1>
   </p>
 </div>
 <!--END_SECTION:header-->
-
-<p align="center">
-  <img src="https://img.shields.io/static/v1?label=DIO&message=Education&color=E94D5F&labelColor=202024" alt="DIO Project" />
-  <a href="LICENSE"><img  src="https://img.shields.io/static/v1?label=License&message=MIT&color=E94D5F&labelColor=202024" alt="License"></a>
-</p>
-
-<!--  -->
-<table align="center">
-<thead>
-  <tr>
-    <td>
-        <p align="center">Expert</p>
-        <a href="https://github.com/hsouzaeduardo">
-        <img src="https://avatars.githubusercontent.com/u/1692867?s=400&u=b408cc35aea6b0b2cd69ba3745dbd134edd7ac8a&v=4" alt="@hsouzaeduardo"><br>
-        <sub>@hsouzaeduardo</sub>
-      </a>
-    </td>
-    <td colspan="3">
-    <p>Especialista em Soluções distribuídas e Cloud, pós-graduado em Engenharia de Software, MBA em Arquitetura de Soluções e Dados &IA. Atuando há 25 anos com softwares para web, Mobile, Cloud, IoT, IIoT, e softwares embarcados. Atualmente atuando como Gerente de Arquitetura e inteligência Artificial . Instrutor Oficial Microsoft há mais de 10 anos, Microsoft MVP e apaixonado por tecnologia, inovação e defensor de que um bom feedback constrói gigantes e que todos merecem oportunidades e criador da fórmula:
-
-R = (T + D + TD)²
-
-Resultado = (Tempo + dedicação + Trabalho Duro)</p>
-      <a 
-      href="https://www.linkedin.com/in/felipe-me/" 
-      align="center">
-           <img 
-            align="center" 
-            alt="Material de Apoio" 
-            src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"
-            >
-        </a>
-    </td>
-  </tr>
-</thead>
-</table>
-<!--  -->
 
 <div align="center">
   <h2>💻 Módulos</h2>
@@ -96,25 +54,13 @@ Resultado = (Tempo + dedicação + Trabalho Duro)</p>
 <!--START_SECTION:footer-->
 <br/>
 <br/>
-<p align="center">
-  ⌨️ Feito com 💜 by DIO
-</p>
-
-<br />
-<br />
-
-<p align="center">
-  <a href="https://www.dio.me/" target="_blank">
-    <img align="center" src="./.github/assets/footer.png" alt="banner"/>
-  </a>
-</p>
-
 <!--END_SECTION:footer-->
 # STRIDE Threat Model Analyzer
 
 Este projeto é uma solução completa para análise de ameaças baseada na metodologia STRIDE, composta por um backend em FastAPI (Python) e um front-end em HTML/CSS/JS com visualização de ameaças usando Cytoscape.js.
 
 ## Funcionalidades
+
 - Upload de imagem de arquitetura e preenchimento de informações do sistema.
 - Geração automática de modelo de ameaças STRIDE usando Azure OpenAI.
 - Visualização do modelo de ameaças em grafo interativo (Cytoscape.js).
@@ -126,6 +72,7 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
 ## Como executar o projeto
 
 ### 1. Pré-requisitos
+
 - Python 3.10+
 - Node.js (opcional, apenas se quiser servir o front-end com algum servidor local)
 - Conta e deployment configurado no Azure OpenAI (veja variáveis de ambiente)
@@ -185,6 +132,7 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
 ---
 
 ## Cuidados e dicas
+
 - **Azure OpenAI:** Certifique-se de que seu deployment está ativo e as variáveis do `.env` estão corretas.
 - **CORS:** O backend já está configurado para aceitar requisições de qualquer origem, mas se for usar em produção, ajuste as origens permitidas.
 - **Limite de tokens:** O modelo do Azure OpenAI pode ter limites de tokens. Ajuste `max_tokens` se necessário.
@@ -195,6 +143,7 @@ Este projeto é uma solução completa para análise de ameaças baseada na meto
 ---
 
 ## Estrutura do projeto
+
 ```
 stride-demo/
 │
@@ -209,6 +158,3 @@ stride-demo/
 ```
 
 ---
-
-## Dúvidas?
-Só chamar que podemos ajudar ! 
